@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marché Digital Dantokpa - Le plus grand marché d'Afrique de l'Ouest en ligne</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c5f41, #4a7c59);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "🏪";
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a8d5ba;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5f41, #4a7c59);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-bar {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            color: #2c5f41;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .products-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #2c5f41;
+            color: white;
+            border-color: #2c5f41;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #a8d5ba, #81c784);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-vendor {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .btn-add-cart {
+            background: #2c5f41;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background: #1e4129;
+        }
+
+        .btn-add-cart:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .cart-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-btn {
+            background: #2c5f41;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .checkout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Vendor Section */
+        .vendors {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .vendors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vendor-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .vendor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2c5f41, #4a7c59);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        .vendor-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .vendor-specialty {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .vendor-rating {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5f41;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #a8d5ba;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .products-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cart-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Marché Digital Dantokpa</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#categories">Catégories</a></li>
+                <li><a href="#produits">Produits</a></li>
+                <li><a href="#vendeurs">Vendeurs</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container">
+            <h1>🏪 Marché Digital Dantokpa</h1>
+            <p>Le plus grand marché d'Afrique de l'Ouest maintenant en ligne ! Découvrez des milliers de produits locaux authentiques.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher un produit..." id="searchInput">
+                <button class="search-btn" onclick="searchProducts()">🔍</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title">Nos Catégories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterProducts('textile')">
+                    <div class="category-icon">👘</div>
+                    <h3>Textiles & Pagnes</h3>
+                    <p class="category-count">2,847 produits</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('alimentaire')">
+                    <div class="category-icon">🌾</div>
+                    <h3>Produits Alimentaires</h3>
+                    <p class="category-count">1,923 produits</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('artisanat')">
+                    <div class="category-icon">🎨</div>
+                    <h3>Artisanat Local</h3>
+                    <p class="category-count">756 produits</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('epices')">
+                    <div class="category-icon">🌶️</div>
+                    <h3>Épices & Condiments</h3>
+                    <p class="category-count">432 produits</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('bijoux')">
+                    <div class="category-icon">💍</div>
+                    <h3>Bijoux Traditionnels</h3>
+                    <p class="category-count">289 produits</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('electronique')">
+                    <div class="category-icon">📱</div>
+                    <h3>Électronique</h3>
+                    <p class="category-count">1,156 produits</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produits" class="products">
+        <div class="container">
+            <h2 class="section-title">Produits Populaires</h2>
+            
+            <div class="products-filter">
+                <button class="filter-btn active" onclick="filterProducts('tous')">Tous</button>
+                <button class="filter-btn" onclick="filterProducts('textile')">Textiles</button>
+                <button class="filter-btn" onclick="filterProducts('alimentaire')">Alimentaire</button>
+                <button class="filter-btn" onclick="filterProducts('artisanat')">Artisanat</button>
+                <button class="filter-btn" onclick="filterProducts('epices')">Épices</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendors Section -->
+    <section id="vendeurs" class="vendors">
+        <div class="container">
+            <h2 class="section-title">Nos Vendeurs de Confiance</h2>
+            <div class="vendors-grid">
+                <div class="vendor-card">
+                    <div class="vendor-avatar">👩🏿</div>
+                    <div class="vendor-name">Maman Adjoua</div>
+                    <div class="vendor-specialty">Spécialiste en pagnes Wax</div>
+                    <div class="vendor-rating">⭐⭐⭐⭐⭐ 4.9/5</div>
+                    <p>25 ans d'expérience • 2,847 ventes</p>
+                </div>
+                <div class="vendor-card">
+                    <div class="vendor-avatar">👨🏿</div>
+                    <div class="vendor-name">Papa Koffi</div>
+                    <div class="vendor-specialty">Produits alimentaires bio</div>
+                    <div class="vendor-rating">⭐⭐⭐⭐⭐ 4.8/5</div>
+                    <p>15 ans d'expérience • 1,923 ventes</p>
+                </div>
+                <div class="vendor-card">
+                    <div class="vendor-avatar">👩🏾</div>
+                    <div class="vendor-name">Tata Rosine</div>
+                    <div class="vendor-specialty">Artisanat traditionnel</div>
+                    <div class="vendor-rating">⭐⭐⭐⭐⭐ 4.9/5</div>
+                    <p>20 ans d'expérience • 756 ventes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>🛒 Mon Panier</h2>
+                <button class="close-cart" onclick="toggleCart()">✕</button>
+            </div>
+            <div id="cartItems">
+                <!-- Cart items will be populated here -->
+            </div>
+            <div class="cart-total" id="cartTotal">
+                Total: 0 FCFA
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                💳 Procéder au paiement
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        ✅ Produit ajouté au panier !
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>À propos</h3>
+                    <p>Marché Digital Dantokpa digitalise le commerce traditionnel béninois en connectant vendeurs et acheteurs.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📍 Dantokpa, Cotonou, Bénin</p>
+                    <p>📞 +229 0156853252</p>
+                    <p>✉️ odilonloike@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Paiement</h3>
+                    <p>💰 Espèces à la livraison</p>
+                    <p>📱 Mobile Money</p>
+                    <p>🏦 Virement bancaire</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; color: #888;">
+                © 2025 Marché Digital Dantokpa - Tous droits réservés
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mock product data
+        const products = [
+            {
+                id: 1,
+                name: "Pagne Wax Premium",
+                category: "textile",
+                vendor: "Maman Adjoua",
+                price: 15000,
+                image: "👘",
+                description: "Pagne wax authentique, motifs traditionnels"
+            },
+            {
+                id: 2,
+                name: "Gari de Maïs Bio",
+                category: "alimentaire",
+                vendor: "Papa Koffi",
+                price: 2500,
+                image: "🌽",
+                description: "Gari de maïs bio, production locale"
+            },
+            {
+                id: 3,
+                name: "Masque Dan Traditionnel",
+                category: "artisanat",
+                vendor: "Tata Rosine",
+                price: 25000,
+                image: "🎭",
+                description: "Masque artisanal sculpté à la main"
+            },
+            {
+                id: 4,
+                name: "Piment Rouge Séché",
+                category: "epices",
+                vendor: "Maman Fatou",
+                price: 1500,
+                image: "🌶️",
+                description: "Piment rouge séché, très piquant"
+            },
+            {
+                id: 5,
+                name: "Collier Perles de Verre",
+                category: "bijoux",
+                vendor: "Maître Kokou",
+                price: 8000,
+                image: "📿",
+                description: "Collier en perles de verre traditionnel"
+            },
+            {
+                id: 6,
+                name: "Huile de Palme Pure",
+                category: "alimentaire",
+                vendor: "Papa Koffi",
+                price: 3500,
+                image: "🫗",
+                description: "Huile de palme pure, extraction artisanale"
+            },
+            {
+                id: 7,
+                name: "Statue Bronze Bénin",
+                category: "artisanat",
+                vendor: "Tata Rosine",
+                price: 45000,
+                image: "🗿",
+                description: "Réplique bronze du royaume du Bénin"
+            },
+            {
+                id: 8,
+                name: "Téléphone Android",
+                category: "electronique",
+                vendor: "Tech Store",
+                price: 85000,
+                image: "📱",
+                description: "Smartphone Android dernière génération"
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'tous';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts();
+            updateCartCount();
+        });
+
+        function displayProducts(filter = 'tous') {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = filter === 'tous' 
+                ? products 
+                : products.filter(product => product.category === filter);
+
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${product.image}</div>
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-vendor">📍 ${product.vendor}</div>
+                        <div class="product-price">${product.price.toLocaleString()} FCFA</div>
+                        <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                            🛒 Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            currentFilter = category;
+            displayProducts(category);
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (!query) {
+                displayProducts(currentFilter);
+                return;
+            }
+
+            const filteredProducts = products.filter(product =>
+                product.name.toLowerCase().includes(query) ||
+                product.vendor.toLowerCase().includes(query) ||
+                product.description.toLowerCase().includes(query)
+            );
+
+            const grid = document.getElementById('productsGrid');
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: #666;">Aucun produit trouvé pour "' + query + '"</p>';
+            } else {
+                grid.innerHTML = filteredProducts.map(product => `
+                    <div class="product-card">
+                        <div class="product-image">${product.image}</div>
+                        <div class="product-info">
+                            <div class="product-title">${product.name}</div>
+                            <div class="product-vendor">📍 ${product.vendor}</div>
+                            <div class="product-price">${product.price.toLocaleString()} FCFA</div>
+                            <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                                🛒 Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartCount();
+            showNotification();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            const isVisible = modal.style.display === 'block';
+            
+            if (isVisible) {
+                modal.style.display = 'none';
+            } else {
+                displayCartItems();
+                modal.style.display = 'block';
+            }
+        }
+
+        function displayCartItems() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666;">Votre panier est vide</p>';
+                cartTotal.textContent = 'Total: 0 FCFA';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <strong>${item.name}</strong><br>
+                        <small>${item.vendor} • ${item.price.toLocaleString()} FCFA</small>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+                        <button style="background: #e74c3c; margin-left: 10px;" class="quantity-btn" onclick="removeFromCart(${item.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `Total: ${total.toLocaleString()} FCFA`;
+        }
+
+        function changeQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    displayCartItems();
+                    updateCartCount();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            displayCartItems();
+            updateCartCount();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide !');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            if (confirm(`Confirmer votre commande
